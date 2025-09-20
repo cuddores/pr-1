@@ -1,7 +1,6 @@
 fun main() {
     println("Введите номер необходимого задания(1-6):")
     val exercise: Int = readln().toInt()
-
     when(exercise) {
         1 -> {
             print("Это приложение, которое подсчитывает количество подряд идущих одинаковых символов во введенной строке\n")
@@ -102,11 +101,11 @@ fun main() {
             print("Введите число в формате (ЧИСЛО1 ЧИСЛО2 ОПЕРАЦИЯ): ")
             val calculate = readln().trim()
 
-            val parts = calculate.split(" ")
+            val parts = calculate.split(" ") //Разделаю строку по пробелам
 
-            val numb1 = parts[0].toDoubleOrNull()
-            val numb2 = parts[1].toDoubleOrNull()
-            val operation = parts[2]
+            val numb1 = parts[0].toDoubleOrNull() //Первое число
+            val numb2 = parts[1].toDoubleOrNull() //Второе число
+            val operation = parts[2] //Операция
 
             if (numb1 == null || numb2 == null)
             {
@@ -143,16 +142,16 @@ fun main() {
             print("Введите основание степени x:")
             val x = readln().trim().toInt()
 
-            if (n <= 0 || x <= 1)
+            if (n <= 0 || x <= 1) //Проверка корректности входных данных
             {
                 println("n должно быть > 0, x должно быть > 1")
                 return
             }
 
-            var y = 0
-            var check = 1
+            var y = 0 //Показатель степени который нам нужен
+            var check = 1 //Значение x^y, начинаем с x^0 = 1
 
-            while (check < n)
+            while (check < n) //Перебираю степени x^y, пока не достигну n
             {
                 check *= x
                 y++
@@ -167,7 +166,7 @@ fun main() {
                 println("Целочисленный показатель не существует")
             }
         }
-        6 ->{
+        6 -> {
             print("Это приложение, с помощью которого пользователь, введя две цифры получает (или нет) нечетное число\n")
             print("Введите первую цифру(от 0 до 9): ")
             val a = readln().trim()
@@ -177,22 +176,18 @@ fun main() {
             val conv1 = a.toInt()
             val conv2 = b.toInt()
 
-            if (conv1 == conv2)
-            {
-                print ("Цифры должны отличаться")
+            if (conv1 == conv2) {
+                print("Цифры должны отличаться")
                 return
             }
-            val result: String
+            val result: String //Переменная для результата
 
-            if (conv1 % 2 == 0 && conv2 % 2 == 0)
-            {
+            if (conv1 % 2 == 0 && conv2 % 2 == 0) {
                 println("Создать нечетное число невозможно")
                 return
-            } else if (conv1 % 2 == 1)
-            {
+            } else if (conv1 % 2 == 1) {
                 result = "$conv2$conv1" //Ставлю нечетную в конце
-            } else
-            {
+            } else {
                 result = "$conv1$conv2" //Ставлю нечетную в конце
             }
 
